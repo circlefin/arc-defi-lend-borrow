@@ -56,7 +56,7 @@ A collateralized lending platform built on [Arc Testnet](https://arc.network/). 
   ```bash
    cp .env.example .env.local
   ```
-   Edit `.env.local` and fill in your deployer private key and (optionally) Circle credentials (see [Environment Variables](#environment-variables)). The Arc Testnet RPC URL defaults to [https://rpc.testnet.arc.network](https://rpc.testnet.arc.network).
+   Edit `.env.local` and fill in your deployer private key and (optionally) Circle credentials (see [Environment Variables](#environment-variables)). The Arc Testnet RPC URL defaults to [https://rpc.testnet.arc.io](https://rpc.testnet.arc.io).
   > **Note:** The public RPC rate-limits (HTTP 429) under the app's polling — balances and buttons can stall. For demos or heavy use, set `NEXT_PUBLIC_RPC_URL` to a dedicated provider (e.g. an Alchemy Arc Testnet endpoint).
   > **Note:** Deployment requires a **non-custodial wallet** (e.g. MetaMask) whose private key you can export. Custodial wallets like Circle passkey wallets do not expose private keys and cannot be used for deployment. The Circle wallet integration is for end users interacting with the deployed contracts via the frontend.
 3. Compile and deploy the smart contracts:
@@ -136,7 +136,7 @@ All environment variables live in `.env.local`. The deploy script automatically 
 | Variable                               | Purpose                                                                             |
 | -------------------------------------- | ----------------------------------------------------------------------------------- |
 | `PRIVATE_KEY`                          | Deployer wallet private key                                                         |
-| `NEXT_PUBLIC_RPC_URL`                  | Alchemy RPC URL (used by both Hardhat and the frontend)                             |
+| `NEXT_PUBLIC_RPC_URL`                  | Optional RPC URL for Hardhat and the frontend                             |
 | `NEXT_PUBLIC_CIRBTC_ADDRESS`           | cirBTC token address (hardcoded; auto-written by deploy script)                     |
 | `NEXT_PUBLIC_USDC_ADDRESS`             | Deployed mock USDC address (auto-written by deploy script)                          |
 | `NEXT_PUBLIC_LENDING_ADDRESS`          | Deployed LendingBorrowing contract address (auto-written)                           |

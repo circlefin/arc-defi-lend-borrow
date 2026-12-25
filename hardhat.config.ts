@@ -19,6 +19,7 @@
 import { HardhatUserConfig } from "hardhat/config";
 import "@nomicfoundation/hardhat-toolbox";
 import * as dotenv from "dotenv";
+import { arcTestnetRpcUrl } from "./lib/arc-rpc";
 
 dotenv.config({ path: ".env.local" });
 
@@ -42,7 +43,7 @@ const config: HardhatUserConfig = {
   },
   networks: {
     arcTestnet: {
-      url: process.env.NEXT_PUBLIC_RPC_URL || "https://rpc.testnet.arc.network",
+      url: arcTestnetRpcUrl(),
       accounts,
       chainId: 5042002,
     },

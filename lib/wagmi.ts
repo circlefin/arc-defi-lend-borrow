@@ -19,13 +19,12 @@
 import { http, createConfig } from "wagmi";
 import { type Chain, parseGwei } from "viem";
 import { injected } from "wagmi/connectors";
+import { arcTestnetRpcUrl } from "./arc-rpc";
 
 export const WAGMI_POLLING_INTERVAL = 4_000;
 export const LIVE_STATE_REFETCH_INTERVAL = 5_000;
 
-const alchemyRpcUrl =
-  process.env.NEXT_PUBLIC_RPC_URL ||
-  "https://rpc.testnet.arc.network";
+const rpcUrl = arcTestnetRpcUrl();
 
 export const arcTestnet: Chain = {
   id: 5042002,
@@ -37,7 +36,7 @@ export const arcTestnet: Chain = {
   },
   rpcUrls: {
     default: {
-      http: [alchemyRpcUrl],
+      http: [rpcUrl],
     },
   },
   blockExplorers: {
@@ -58,6 +57,6 @@ export const config = createConfig({
   connectors: [injected()],
   pollingInterval: WAGMI_POLLING_INTERVAL,
   transports: {
-    [arcTestnet.id]: http(alchemyRpcUrl),
+    [arcTestnet.id]: http(rpcUrl),
   },
 });
